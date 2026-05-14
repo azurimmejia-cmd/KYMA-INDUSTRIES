@@ -1,28 +1,42 @@
 :root {
     --primary: #004a99;
     --neon: #00d2ff;
-    --glass: rgba(255, 255, 255, 0.9);
+    --glass: rgba(255, 255, 255, 0.85);
     --glass-border: rgba(255, 255, 255, 0.4);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
 
 body {
     font-family: 'Inter', sans-serif;
+    min-height: 100vh;
     background: #000;
     color: white;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
+/* --- FONDO DINÁMICO (A prueba de cortes en Tablet) --- */
 .bg-slider {
     position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
 }
 
 .slide {
-    position: absolute; width: 100%; height: 100%;
-    background-size: cover; background-position: center;
-    filter: blur(4px) brightness(0.3);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px) brightness(0.4);
     animation: crossfade 8s infinite alternate;
 }
 
@@ -34,86 +48,280 @@ body {
     55%, 100% { opacity: 0; transform: scale(1.05); }
 }
 
-/* --- AJUSTE DE ALTURA PARA MÓVIL --- */
+.bg-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 10%, rgba(0,0,0,0.9) 100%);
+}
+
+/* --- CONTENEDORES UNIVERSALES (Centrado Perfecto) --- */
 .main-wrapper {
     display: flex;
     flex-direction: column;
-    height: 100dvh; /* Altura dinámica que detecta barras de navegador */
+    min-height: 100vh; /* Asegura que cubra toda la pantalla */
     width: 100%;
 }
 
 .content-box {
-    flex: 1;
+    flex: 1; /* Obliga a esta caja a ocupar todo el espacio libre */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 10px;
-}
-
-.glass-card {
-    background: white;
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 30px 25px;
+    justify-content: center; /* Centra el contenido verticalmente */
+    padding: 40px 15px; /* Espacio extra arriba y abajo para que respire en PC/Tablet */
     width: 100%;
-    max-width: 380px;
-    color: #1a202c;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    position: relative;
-    overflow: hidden;
 }
 
 .system-indicator {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
     border: 1px solid var(--glass-border);
-    padding: 5px 15px;
+    padding: 8px 20px;
     border-radius: 50px;
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+    animation: float-slow 6s ease-in-out infinite;
 }
 
-.pulse-dot { width: 6px; height: 6px; background: var(--neon); border-radius: 50%; animation: pulse 1.5s infinite; }
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--neon);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--neon);
+    animation: pulse 1.5s infinite;
+}
 
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+@keyframes pulse { 0% { opacity: 1; box-shadow: 0 0 15px var(--neon); } 50% { opacity: 0.4; box-shadow: 0 0 5px var(--neon); transform: scale(0.8); } 100% { opacity: 1; box-shadow: 0 0 15px var(--neon); } }
+@keyframes float-slow { 50% { transform: translateY(-5px); } }
 
-.branding { text-align: center; margin-bottom: 25px; }
-.logo-float { width: 120px; margin-bottom: 5px; }
-.industrial-text { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: var(--primary); letter-spacing: 1px; font-weight: 700; }
+.system-indicator span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2.5px;
+    color: #e2e8f0;
+}
 
-.input-wrapper { position: relative; margin-bottom: 20px; }
-.input-wrapper i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--primary); }
+/* --- TARJETA GLASSMORPHISM --- */
+.glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,245,255,0.85) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 45px 35px;
+    width: 100%;
+    max-width: 420px;
+    color: #1a202c;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeCard 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeCard { to { opacity: 1; transform: translateY(0); } }
+
+/* --- BRANDING --- */
+.branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo-float { 
+    width: 150px; 
+    margin-bottom: 12px; 
+    animation: float 4s ease-in-out infinite; 
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+.industrial-text { 
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 0.7rem; 
+    color: var(--primary); 
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* --- ANIMACIONES SECUENCIALES --- */
+.animate-1 { opacity: 0; animation: fadeUp 0.6s ease-out forwards 0.2s; }
+.animate-2 { opacity: 0; animation: fadeUp 0.6s ease-out forwards 0.35s; }
+.animate-3 { opacity: 0; animation: fadeUp 0.6s ease-out forwards 0.5s; }
+.animate-4 { opacity: 0; animation: fadeUp 0.6s ease-out forwards 0.65s; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- FORMULARIO E INPUTS --- */
+.input-wrapper { position: relative; margin-bottom: 28px; }
+.input-wrapper i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.1rem; transition: 0.3s; }
+
+.whatsapp-icon {
+    background: linear-gradient(45deg, #25D366, #128C7E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.3rem !important;
+}
+
 .input-wrapper input { 
-    width: 100%; padding: 12px 5px 8px 25px; background: transparent; 
-    border: none; border-bottom: 2px solid #cbd5e0; outline: none; font-weight: 700; 
+    width: 100%; 
+    padding: 15px 5px 10px 30px; 
+    background: transparent; 
+    border: none; 
+    border-bottom: 2px solid #cbd5e0; 
+    outline: none; 
+    font-size: 1.05rem; 
+    font-weight: 700; 
+    color: #2d3748; 
+    transition: all 0.4s ease;
 }
 
-.input-wrapper label { position: absolute; left: 25px; top: 50%; transform: translateY(-50%); color: #a0aec0; transition: 0.3s; pointer-events: none; }
-.input-wrapper input:focus ~ label, .input-wrapper input:not(:placeholder-shown) ~ label { top: -10px; left: 0; font-size: 0.7rem; color: var(--primary); font-weight: 900; }
+.input-wrapper label { 
+    position: absolute; 
+    left: 30px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #a0aec0; 
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    pointer-events: none; 
+}
 
+.input-wrapper input:focus ~ label, .input-wrapper input:not(:placeholder-shown) ~ label { 
+    top: -12px; 
+    left: 0; 
+    font-size: 0.75rem; 
+    font-weight: 900; 
+    color: var(--primary); 
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper input:focus { 
+    border-bottom: 2px solid var(--neon); 
+    box-shadow: 0 10px 10px -10px rgba(0, 210, 255, 0.4); 
+}
+
+.input-wrapper input:focus ~ i {
+    transform: translateY(-50%) scale(1.1);
+    color: var(--neon);
+}
+
+/* --- BOTÓN PREMIUM --- */
 .btn-industrial { 
-    width: 100%; padding: 15px; background: var(--primary); color: white; 
-    border: none; border-radius: 12px; font-weight: 800; cursor: pointer;
-    display: flex; justify-content: center; align-items: center; gap: 10px;
+    width: 100%; 
+    padding: 18px; 
+    background: linear-gradient(135deg, var(--primary) 0%, #003673 100%); 
+    color: white; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    border-radius: 15px; 
+    font-weight: 800; 
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 12px; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 74, 153, 0.4);
 }
 
-/* --- FOOTER POSICIONADO --- */
+.btn-industrial::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-25deg);
+    animation: btnShine 4s infinite;
+}
+
+@keyframes btnShine { 0% { left: -100%; } 20%, 100% { left: 200%; } }
+
+.btn-industrial:hover { 
+    transform: translateY(-4px) scale(1.02); 
+    box-shadow: 0 15px 25px rgba(0, 210, 255, 0.5); 
+    background: linear-gradient(135deg, #005bb5 0%, var(--primary) 100%);
+}
+
+.btn-industrial:active { transform: translateY(2px) scale(0.98); box-shadow: 0 5px 10px rgba(0, 74, 153, 0.4); }
+
+/* --- FOOTER FLOTANTE AL FINAL --- */
 .footer-tech { 
-    width: 100%; padding: 15px 0; text-align: center; 
-    background: rgba(0,0,0,0.6); border-top: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 15px 0; 
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    margin-top: auto; /* Esto empuja el footer hacia el final de la pantalla siempre */
 }
 
+/* Efecto de Blanco Neón Apareciendo y Desapareciendo */
 .neon-fade {
-    color: #fff; font-size: 0.7rem; letter-spacing: 2px;
-    animation: fadeNeon 3s infinite;
+    color: #ffffff; 
+    font-size: 0.75rem; 
+    letter-spacing: 2px; 
+    font-weight: 700;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px rgba(255,255,255,0.8);
+    animation: fadeNeon 3.5s ease-in-out infinite;
 }
 
-@keyframes fadeNeon { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; text-shadow: 0 0 10px #fff; } }
+@keyframes fadeNeon {
+    0%, 100% { opacity: 0.15; text-shadow: 0 0 2px #fff; }
+    50% { opacity: 1; text-shadow: 0 0 8px #fff, 0 0 15px #fff, 0 0 25px rgba(255,255,255,0.9); }
+}
 
+/* --- PANTALLAS DE ESTADO --- */
 .status-screen {
-    display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    background: white; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+    display: none; 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 20px;
+    animation: fadeInStatus 0.3s ease-out;
 }
 
-.loading-bar { width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes fadeInStatus { from { opacity: 0; } to { opacity: 1; } }
+
+.error { background: rgba(220, 38, 38, 0.95); color: white; }
+.error i, .error h3, .error p { color: white !important; }
+
+.loading-bar {
+    width: 50px; height: 50px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
 @keyframes spin { 100% { transform: rotate(360deg); } }
+
+.success-icon-wrap i {
+    font-size: 4rem;
+    color: #25D366;
+    margin-bottom: 15px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.status-screen h3 { font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; color: #1a202c; }
+.status-screen p { color: #4a5568; font-weight: 600; font-size: 0.9rem; }
+
+@media (min-width: 1024px) {
+    .glass-card { padding: 50px 45px; }
+}
