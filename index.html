@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Descarga el catálogo técnico de KYMA y descubre nuestro sistema de captura de leads.">
     <title>KYMA | Industrial Intelligence</title>
     
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
-    <link rel="manifest" href="site.webmanifest">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Orbitron:wght@500&display=swap" rel="stylesheet">
@@ -24,7 +22,6 @@
     </div>
 
     <main class="main-wrapper">
-        
         <div class="content-box">
             <div class="system-indicator">
                 <div class="pulse-dot"></div>
@@ -53,7 +50,7 @@
                     <div class="input-wrapper animate-3">
                         <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
                         <input type="tel" id="whatsapp" required placeholder=" " pattern="[0-9]*" inputmode="numeric">
-                        <label>WhatsApp de Negocios</label>
+                        <label>WhatsApp</label>
                     </div>
 
                     <button type="submit" id="submitBtn" class="btn-industrial animate-4">
@@ -64,28 +61,23 @@
 
                 <div id="loader" class="status-screen">
                     <div class="loading-bar"></div>
-                    <p class="glitch-text">PROCESANDO EN PLANTA...</p>
+                    <p class="glitch-text">SINCRONIZANDO CON CORE...</p>
                 </div>
 
                 <div id="success-message" class="status-screen success">
                     <div class="success-icon-wrap">
-                        <i class="fa-solid fa-circle-check"></i>
+                        <i class="fa-solid fa-shield-check" style="color: #00d2ff;"></i>
                     </div>
-                    <h3>CONEXIÓN EXITOSA</h3>
-                    <p>Abriendo WhatsApp seguro...</p>
-                </div>
-
-                <div id="error-message" class="status-screen error">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <h3>ERROR DE RED</h3>
-                    <p>Datos guardados en modo seguro. Se enviarán al recuperar conexión.</p>
-                    <button id="retryBtn" class="btn-industrial" style="margin-top: 15px; width: 80%;">REINTENTAR</button>
+                    <h3 style="color: #004a99;">REGISTRO EXITOSO</h3>
+                    <p style="font-size: 1.1rem; font-weight: 800;">CONEXIÓN ESTABLECIDA</p>
+                    <p>Los datos han sido encriptados y enviados al servidor central de KYMA.</p>
+                    <button onclick="location.reload()" class="btn-industrial" style="margin-top: 20px; width: auto; padding: 10px 20px;">NUEVO REGISTRO</button>
                 </div>
             </div>
         </div>
 
         <footer class="footer-tech">
-            <p class="neon-fade">&copy; Todos los derechos reservados • KYMA • 2026</p>
+            <p class="neon-fade">&copy; KYMA INDUSTRIES • 2026</p>
         </footer>
     </main>
 
