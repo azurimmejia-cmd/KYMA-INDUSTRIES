@@ -4,7 +4,6 @@ const form = document.getElementById('registrationForm');
 const submitBtn = document.getElementById('submitBtn');
 const loader = document.getElementById('loader');
 const successMsg = document.getElementById('success-message');
-// Referencia al indicador superior
 const systemIndicator = document.getElementById('system-indicator'); 
 
 form.addEventListener('submit', e => {
@@ -31,12 +30,9 @@ form.addEventListener('submit', e => {
         successMsg.style.display = 'flex';
         form.reset();
 
-        // 🟢 ¡MAGIA VISUAL! Cambiar el indicador a verde
         systemIndicator.classList.add('success-mode');
-        // Cambiamos el texto para más detalle
         const indicatorText = systemIndicator.querySelector('.indicator-text');
         indicatorText.innerText = 'KYMA CORE • DATA SECURED'; 
-
     })
     .catch(error => {
         console.error('Error!', error.message);

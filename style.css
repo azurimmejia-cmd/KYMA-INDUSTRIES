@@ -1,7 +1,7 @@
 :root {
     --primary: #004a99;
     --neon: #00d2ff;
-    --success: #25D366; /* Verde tipo WhatsApp para el éxito */
+    --success: #25D366; 
     --glass: rgba(255, 255, 255, 0.9);
     --glass-border: rgba(255, 255, 255, 0.4);
 }
@@ -64,7 +64,7 @@ body {
     overflow: hidden;
 }
 
-/* --- ESTILOS DEL INDICADOR --- */
+/* --- ESTILOS DEL INDICADOR SUPERIOR --- */
 .system-indicator {
     background: rgba(255,255,255,0.1);
     border: 1px solid var(--glass-border);
@@ -72,7 +72,7 @@ body {
     border-radius: 50px;
     display: flex; align-items: center; gap: 8px;
     margin-bottom: 15px;
-    transition: all 0.3s ease; /* Transición suave para el cambio de color */
+    transition: all 0.3s ease; 
 }
 
 .pulse-dot { 
@@ -93,7 +93,6 @@ body {
 
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
 
-/* CLASES QUE SE ACTIVAN CON JS PARA EL ÉXITO */
 .system-indicator.success-mode {
     border-color: rgba(37, 211, 102, 0.4);
     background: rgba(37, 211, 102, 0.1);
@@ -108,7 +107,7 @@ body {
     color: var(--success);
 }
 
-
+/* --- BRANDING, LOGO Y SLOGAN DE PRODUCCIÓN --- */
 .branding { text-align: center; margin-bottom: 25px; }
 .logo-float { 
     width: 120px; 
@@ -118,8 +117,28 @@ body {
 }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
-.industrial-text { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: var(--primary); letter-spacing: 1px; font-weight: 700; }
+/* MAGIA GEMINI: Efecto de barrido de luz metálica para el slogan */
+.slogan-text {
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #1a202c, var(--primary), #00d2ff, var(--primary), #1a202c);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shineSlogan 4s linear infinite;
+}
 
+@keyframes shineSlogan {
+    to { background-position: 200% center; }
+}
+
+.industrial-text { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: #a0aec0; letter-spacing: 1px; font-weight: 700; }
+
+/* --- INPUTS --- */
 .input-wrapper { position: relative; margin-bottom: 20px; }
 .input-wrapper i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--primary); }
 .input-wrapper input { 
@@ -130,6 +149,7 @@ body {
 .input-wrapper label { position: absolute; left: 25px; top: 50%; transform: translateY(-50%); color: #a0aec0; transition: 0.3s; pointer-events: none; }
 .input-wrapper input:focus ~ label, .input-wrapper input:not(:placeholder-shown) ~ label { top: -10px; left: 0; font-size: 0.7rem; color: var(--primary); font-weight: 900; }
 
+/* --- BOTÓN PREMIUM --- */
 .btn-industrial { 
     width: 100%; 
     padding: 18px; 
@@ -175,7 +195,7 @@ body {
 .footer-tech { 
     width: 100%; padding: 15px 0; text-align: center; 
     background: rgba(0,0,0,0.6); border-top: 1px solid rgba(255,255,255,0.1);
-    margin-top: auto; /* ESTO ES LO QUE LO MANTIENE ABAJO */
+    margin-top: auto;
 }
 
 .neon-fade {
@@ -188,6 +208,7 @@ body {
     50% { opacity: 1; text-shadow: 0 0 8px #fff, 0 0 15px #fff, 0 0 25px rgba(255,255,255,0.9); } 
 }
 
+/* --- PANTALLAS DE ÉXITO --- */
 .status-screen {
     display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     background: white; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
